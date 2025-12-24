@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NGO Management - Non-Profit Dashboard">
+    <title>NGOs - Non-Profit Dashboard</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="layout__sidebar">
+            <!-- Sidebar Navigation Start -->
+            <nav id="sidebar-container">
+                <div class="sidebar">
+                    <div class="sidebar__brand">
+                        <div class="sidebar__brand-title">
+                            <span style="font-size: 1.5rem;"> </span>
+                            <span>Non-Profit</span>
+                        </div>
+                    </div>
+
+                    <nav class="sidebar__nav">
+                        <a href="index.html" class="sidebar__nav-link" data-page="index.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-th-large"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="ngo.html" class="sidebar__nav-link" data-page="ngo.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-building"></i></span>
+                            <span>NGO</span>
+                        </a>
+                        <a href="donors.html" class="sidebar__nav-link" data-page="donors.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-users"></i></span>
+                            <span>Donors</span>
+                        </a>
+                        <a href="donations.html" class="sidebar__nav-link" data-page="donations.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-hand-holding-dollar"></i></span>
+                            <span>Donations</span>
+                        </a>
+                        <a href="reports.html" class="sidebar__nav-link" data-page="reports.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-file-alt"></i></span>
+                            <span>Reports</span>
+                        </a>
+                        <a href="campaigns.html" class="sidebar__nav-link active" data-page="campaigns.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-hand-holding-heart"></i></span>
+                            <span>Campaigns</span>
+                        </a>
+                        <a href="approvals.html" class="sidebar__nav-link" data-page="approvals.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-check-circle"></i></span>
+                            <span>Approvals</span>
+                        </a>
+                        <a href="settings.html" class="sidebar__nav-link" data-page="settings.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-cog"></i></span>
+                            <span>Settings</span>
+                        </a>
+                    </nav>
+                </div>
+            </nav>
+            <!-- Sidebar Navigation End -->
+        </aside>
+
+        <div class="layout__main">
+            <!-- Header Section Start -->
+            <header class="header" id="header-container">
+                <div class="header__container">
+                    <div class="header__left">
+                        <button class="header__menu-toggle header__toggle-btn" id="sidebarToggle"
+                            aria-label="Toggle Sidebar">
+                            <i class="fas fa-bars" style="font-size: 24px;"></i>
+                        </button>
+                        <div class="header__search">
+                            <span class="header__search-icon">🔍</span>
+                            <input type="text" class="header__search-input" placeholder="Search..." />
+                        </div>
+                    </div>
+
+                    <div class="header__actions">
+                        <div class="header__notification">
+                            <button class="header__action-btn" id="notificationBtn" title="Notifications"
+                                aria-label="Notifications">
+                                🔔
+                                <span class="header__badge" id="notificationCount">3</span>
+                            </button>
+                            <div class="header__notification-menu" id="notificationMenu">
+                                <div class="header__notification-header">
+                                    <h3 class="header__notification-title">Notifications</h3>
+                                    <button class="header__notification-clear" onclick="clearAllNotifications()">Clear
+                                        All</button>
+                                </div>
+                                <div class="header__notification-list" id="notificationList">
+                                    <div class="header__notification-item" data-id="1">
+                                        <div class="header__notification-icon icon-success-soft">✓</div>
+                                        <div class="header__notification-content">
+                                            <div class="header__notification-title">New Donation Received</div>
+                                            <div class="header__notification-text">John Doe donated $5,000 to Education
+                                                Fund</div>
+                                            <div class="header__notification-time">5 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="header__notification-item" data-id="2">
+                                        <div class="header__notification-icon icon-warning-soft">⚠</div>
+                                        <div class="header__notification-content">
+                                            <div class="header__notification-title">Pending Approval</div>
+                                            <div class="header__notification-text">New NGO registration awaiting
+                                                approval</div>
+                                            <div class="header__notification-time">1 hour ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="header__notification-item" data-id="3">
+                                        <div class="header__notification-icon icon-info-soft">ℹ</div>
+                                        <div class="header__notification-content">
+                                            <div class="header__notification-title">Report Generated</div>
+                                            <div class="header__notification-text">Monthly donation report is ready to
+                                                download</div>
+                                            <div class="header__notification-time">2 hours ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="header__notification-footer">
+                                    <a href="notifications.html" class="header__nav-link text-primary"
+                                        style="text-decoration: none; font-weight: 500;">View All Notifications</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="header__user">
+                            <button class="header__user-btn" id="userMenuBtn" aria-label="User menu">
+                                <div class="header__user-info">
+                                    <span class="header__user-name" id="headerUserName">Admin User</span>
+                                    <span class="header__user-role">Administrator</span>
+                                </div>
+                                <div class="header__user-avatar">
+                                    <i class="fa-solid fa-circle-user" style="font-size: 24px;"></i>
+                                </div>
+                            </button>
+                            <div class="header__user-menu" id="userMenu">
+                                <div class="header__user-header">
+                                    <div class="header__user-name" id="menuUserName">Admin User</div>
+                                    <div class="header__user-email" id="menuUserEmail">admin@nonprofit.org</div>
+                                </div>
+                                <button class="header__user-menu-item" onclick="window.location.href='profile.html'">
+                                    <span>👤</span> My Profile
+                                </button>
+                                <hr style="margin: 4px 0; border: none; border-top: 1px solid var(--border-light);">
+                                <button class="header__user-menu-item" onclick="logout()">
+                                    <span>🚪</span> Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Header Section End -->
+
+            <main class="layout__content" id="main-content">
+                <div class="page__header">
+                    <div class="flex-between">
+                        <div>
+                            <h1 class="page__title">Campaign Management</h1>
+                            <p class="page__subtitle">manage non-profit campaigns</p>
+                        </div>
+                        <button class="btn btn--primary" onclick="openAddCampaignModal()">
+                            <i class="fas fa-plus"></i>
+                            <span class="btn-text">Add New Campaign</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <!-- Stats Cards Section Start -->
+                <div class="grid grid--cols-4" class="mb-2xl">
+                    <div class="kpi-card">
+                        <div class="kpi-card__icon icon-warning-soft">🏛️</div>
+                        <div class="kpi-card__content">
+                            <div class="kpi-card__label">Total Campaigns</div>
+                            <div class="kpi-card__value" id="totalCampaigns">245</div>
+                            <div class="kpi-card__trend positive">
+                                <span>↑</span> 12 this month
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-card__icon icon-success-soft">✅</div>
+                        <div class="kpi-card__content">
+                            <div class="kpi-card__label">Active Campaigns</div>
+                            <div class="kpi-card__value" id="activeCampaigns">198</div>
+                            <div class="kpi-card__trend positive">
+                                <span>↑</span> 80.8%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-card__icon icon-secondary-soft">⏳</div>
+                        <div class="kpi-card__content">
+                            <div class="kpi-card__label">Pending Approval</div>
+                            <div class="kpi-card__value" id="pendingCampaigns">15</div>
+                            <div class="kpi-card__trend">
+                                <span>→</span> Needs review
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-card__icon icon-info-soft">�</div>
+                        <div class="kpi-card__content">
+                            <div class="kpi-card__label">Total Impact</div>
+                            <div class="kpi-card__value" id="totalImpact">1.2M</div>
+                            <div class="kpi-card__trend positive">
+                                <span>↑</span> 15% growth
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Stats Cards Section End -->
+
+                <!-- Filters Section Start -->
+                <div class="card" class="mb-lg">
+                    <div class="card__body">
+                        <div style="max-width: 400px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">Organization</label>
+                                <input type="text" class="form-input" placeholder="Organization name..." id="orgFilter">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Campaigns Table -->
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title">New Campaigns</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead class="table__head">
+                                <tr>
+                                    <th class="table__header">Organization</th>
+                                    <th class="table__header">Campaign Title </th>
+                                    <th class="table__header">Date</th>
+                                    <th class="table__header">Time</th>
+                                    <th class="table__header">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="table__body" id="campaignsTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Campaign Modal -->
+    <div class="modal-overlay" id="campaignModal">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal__header">
+                <h2 class="modal__title" id="modalTitle">Add New Campaign</h2>
+                <button class="modal__close" onclick="closeCampaignModal()">×</button>
+            </div>
+            <div class="modal__body">
+                <form id="campaignForm">
+                    <div class="form-group">
+                        <label class="form-label">Campaign Title *</label>
+                        <input type="text" class="form-input" id="campaignTitle" required
+                            placeholder="e.g. Clean Water Project">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Organization Name *</label>
+                        <input type="text" class="form-input" id="orgName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Campaign Image (Required)</label>
+                        <input type="file" class="form-input" id="campaignImage" accept="image/*"
+                            onchange="previewImage(event)">
+                        <div id="imagePreviewContainer"
+                            style="margin-top: 10px; border: 1px solid var(--border-light); border-radius: 8px; overflow: hidden; display: none; aspect-ratio: 16/9; background: var(--bg-secondary);">
+                            <img id="imagePreview" src="" alt="Preview"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+                    <div class="grid grid--cols-2">
+                        <div class="form-group">
+                            <label class="form-label">Target Amount ($) *</label>
+                            <input type="number" class="form-input" id="targetAmount" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Raised Amount ($) *</label>
+                            <input type="number" class="form-input" id="raisedAmount" required placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="grid grid--cols-2">
+                        <div class="form-group">
+                            <label class="form-label">Date *</label>
+                            <input type="date" class="form-input" id="campaignDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Time *</label>
+                            <input type="time" class="form-input" id="campaignTime" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-textarea" id="campaignDescription" rows="4"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--outline" onclick="closeCampaignModal()">Cancel</button>
+                <button class="btn btn--primary" onclick="saveCampaign()">Save Campaign</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Campaign Modal -->
+    <div class="modal-overlay" id="viewCampaignModal">
+        <div class="modal" style="max-width: 500px;">
+            <div class="modal__header">
+                <h2 class="modal__title">Campaign Details</h2>
+                <button class="modal__close" onclick="closeViewModal()">×</button>
+            </div>
+            <div class="modal__body" id="viewCampaignBody">
+                <!-- Content populated by JS -->
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--outline" onclick="closeViewModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/campaigns.js"></script>
+</body>

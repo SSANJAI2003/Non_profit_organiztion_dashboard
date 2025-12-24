@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Non-Profit Dashboard</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="layout__sidebar">
+            <!-- Sidebar Navigation Start -->
+            <nav id="sidebar-container">
+                <div class="sidebar">
+                    <div class="sidebar__brand">
+                        <div class="sidebar__brand-title">
+                            <span style="font-size: 1.5rem;"> </span>
+                            <span>Non-Profit</span>
+                        </div>
+                    </div>
+
+                    <nav class="sidebar__nav">
+                        <a href="index.html" class="sidebar__nav-link" data-page="index.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-th-large"></i></span>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="ngo.html" class="sidebar__nav-link" data-page="ngo.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-building"></i></span>
+                            <span>NGO</span>
+                        </a>
+                        <a href="donors.html" class="sidebar__nav-link" data-page="donors.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-users"></i></span>
+                            <span>Donors</span>
+                        </a>
+                        <a href="donations.html" class="sidebar__nav-link" data-page="donations.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-hand-holding-dollar"></i></span>
+                            <span>Donations</span>
+                        </a>
+                        <a href="reports.html" class="sidebar__nav-link" data-page="reports.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-file-alt"></i></span>
+                            <span>Reports</span>
+                        </a>
+                        <a href="campaigns.html" class="sidebar__nav-link" data-page="campaigns.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-file-alt"></i></span>
+                            <span>Campaigns</span>
+                        </a>
+                        <a href="approvals.html" class="sidebar__nav-link" data-page="approvals.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-check-circle"></i></span>
+                            <span>Approvals</span>
+                        </a>
+
+                        <a href="settings.html" class="sidebar__nav-link" data-page="settings.html">
+                            <span class="sidebar__nav-icon"><i class="fas fa-cog"></i></span>
+                            <span>Settings</span>
+                        </a>
+                    </nav>
+                </div>
+            </nav>
+            <!-- Sidebar Navigation End -->
+        </aside>
+        <div class="layout__main">
+            <!-- Header Section Start -->
+            <header class="header" id="header-container">
+                <div class="header__container">
+                    <div class="header__left">
+                        <button class="header__menu-toggle header__toggle-btn" id="sidebarToggle"
+                            aria-label="Toggle Sidebar">
+                            <i class="fas fa-bars" style="font-size: 24px;"></i>
+                        </button>
+                        <div class="header__search">
+                            <span class="header__search-icon">🔍</span>
+                            <input type="text" class="header__search-input" placeholder="Search..." />
+                        </div>
+                    </div>
+
+                    <div class="header__actions">
+                        <div class="header__notification">
+                            <button class="header__action-btn" id="notificationBtn" title="Notifications"
+                                aria-label="Notifications">
+                                🔔
+                                <span class="header__badge" id="notificationCount">3</span>
+                            </button>
+                            <div class="header__notification-menu" id="notificationMenu">
+                                <div class="header__notification-header">
+                                    <h3 class="header__notification-title">Notifications</h3>
+                                    <button class="header__notification-clear" onclick="clearAllNotifications()">Clear
+                                        All</button>
+                                </div>
+                                <div class="header__notification-list" id="notificationList">
+                                    <div class="header__notification-item" data-id="1">
+                                        <div class="header__notification-icon icon-success-soft">✓</div>
+                                        <div class="header__notification-content">
+                                            <div class="header__notification-title">New Donation Received</div>
+                                            <div class="header__notification-text">John Doe donated $5,000 to Education
+                                                Fund</div>
+                                            <div class="header__notification-time">5 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="header__notification-item" data-id="2">
+                                        <div class="header__notification-icon icon-warning-soft">⚠</div>
+                                        <div class="header__notification-content">
+                                            <div class="header__notification-title">Pending Approval</div>
+                                            <div class="header__notification-text">New NGO registration awaiting
+                                                approval</div>
+                                            <div class="header__notification-time">1 hour ago</div>
+                                        </div>
+                                    </div>
+                                    <div class="header__notification-item" data-id="3">
+                                        <div class="header__notification-icon icon-info-soft">ℹ</div>
+                                        <div class="header__notification-content">
+                                            <div class="header__notification-title">Report Generated</div>
+                                            <div class="header__notification-text">Monthly donation report is ready to
+                                                download</div>
+                                            <div class="header__notification-time">2 hours ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="header__notification-footer">
+                                    <a href="notifications.html" class="header__nav-link text-primary"
+                                        style="text-decoration: none; font-weight: 500;">View All Notifications</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="header__user">
+                            <button class="header__user-btn" id="userMenuBtn" aria-label="User menu">
+                                <div class="header__user-info">
+                                    <span class="header__user-name" id="headerUserName">Admin User</span>
+                                    <span class="header__user-role">Administrator</span>
+                                </div>
+                                <div class="header__user-avatar">
+                                    <i class="fa-solid fa-circle-user" style="font-size: 24px;"></i>
+                                </div>
+                            </button>
+                            <div class="header__user-menu" id="userMenu">
+                                <div class="header__user-header">
+                                    <div class="header__user-name" id="menuUserName">Admin User</div>
+                                    <div class="header__user-email" id="menuUserEmail">admin@nonprofit.org</div>
+                                </div>
+                                <button class="header__user-menu-item" onclick="window.location.href='profile.html'">
+                                    <span>👤</span> My Profile
+                                </button>
+                                <hr style="margin: 4px 0; border: none; border-top: 1px solid var(--border-light);">
+                                <button class="header__user-menu-item" onclick="logout()">
+                                    <span>🚪</span> Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Header Section End -->
+            <main class="layout__content">
+                <div class="page__header">
+                    <h1 class="page__title">My Profile</h1>
+                    <p class="page__subtitle">Manage your account settings and preferences</p>
+                </div>
+
+                <div class="grid grid--cols-4">
+                    <div>
+                        <div class="card">
+                            <div class="card__body">
+                                <!-- Profile Avatar Section Start -->
+                                <div class="profile-avatar-container">
+                                    <i class="fa-solid fa-circle-user" style="font-size: 48px;"></i>
+                                </div>
+                                <!-- Profile Avatar Section End -->
+                                <h2 class="mb-xs" id="profileName">Admin User</h2>
+                                <p class="text-secondary mb-lg" id="profileEmail">admin@nonprofit.org</p>
+                                <span class="badge badge--success">Administrator</span>
+
+                            </div>
+                        </div>
+
+                        <div class="card" style="margin-top: var(--space-lg);">
+                            <div class="card__header">
+                                <h3 class="card__title">
+                                    <span class="profile-section-icon text-primary">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </span>
+                                    Quick Stats
+                                </h3>
+                            </div>
+                            <div class="card__body">
+                                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span style="color: var(--text-secondary);">Member Since</span>
+                                        <strong>Jan 2023</strong>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span style="color: var(--text-secondary);">Last Login</span>
+                                        <strong>Today</strong>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between;">
+                                        <span style="color: var(--text-secondary);">Total Sessions</span>
+                                        <strong>1,247</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="grid-column: span 3;">
+                        <div class="card">
+                            <div class="card__header">
+                                <div class="card__header">
+                                    <h2 class="card__title">
+                                        <span class="profile-section-icon text-secondary">
+                                            <i class="fas fa-user"></i>
+                                        </span>
+                                        Personal Information
+                                    </h2>
+                                </div>
+                                <div class="card__body">
+                                    <form id="profileForm">
+                                        <div class="grid grid--cols-2">
+                                            <div class="form-group">
+                                                <label class="form-label">First Name</label>
+                                                <input type="text" class="form-input" id="firstName" value="Admin">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Last Name</label>
+                                                <input type="text" class="form-input" id="lastName" value="User">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Email</label>
+                                            <input type="email" class="form-input" id="email"
+                                                value="admin@nonprofit.org">
+                                        </div>
+                                        <div class="grid grid--cols-2">
+                                            <div class="form-group">
+                                                <label class="form-label">Phone</label>
+                                                <input type="tel" class="form-input" id="phone"
+                                                    value="+1 (555) 123-4567">
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label">Location</label>
+                                                <input type="text" class="form-input" id="location"
+                                                    value="New York, USA">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Bio</label>
+                                            <textarea class="form-textarea" id="bio"
+                                                rows="3">Passionate about making a difference in the non-profit sector.</textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn--primary">Save Changes</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Flexbox container for Change Password and Notifications -->
+                            <div
+                                style="display: flex; gap: var(--space-6); margin-top: var(--space-lg); flex-wrap: wrap;">
+                                <div class="card" style="flex: 1; min-width: 300px;">
+                                    <div class="card__header">
+                                        <div class="card__header">
+                                            <h2 class="card__title">
+                                                <span class="profile-section-icon text-secondary">
+                                                    <i class="fas fa-lock"></i>
+                                                </span>
+                                                Change Password
+                                            </h2>
+                                        </div>
+                                        <div class="card__body">
+                                            <form id="passwordForm">
+                                                <div class="form-group">
+                                                    <label class="form-label">Current Password</label>
+                                                    <input type="password" class="form-input" id="currentPassword">
+                                                </div>
+                                                <div class="grid grid--cols-2">
+                                                    <div class="form-group">
+                                                        <label class="form-label">New Password</label>
+                                                        <input type="password" class="form-input" id="newPassword">
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label class="form-label">Confirm Password</label>
+                                                        <input type="password" class="form-input" id="confirmPassword">
+                                                    </div>
+                                                </div>
+                                                <button type="submit" class="btn btn--primary">Update
+                                                    Password</button>
+                                            </form>
+                                        </div>
+                                    </div>
+
+                                    <div class="card" style="flex: 1; min-width: 300px;">
+                                        <div class="card__header">
+                                            <div class="card__header">
+                                                <h2 class="card__title">
+                                                    <span class="profile-section-icon text-secondary">
+                                                        <i class="fas fa-bell"></i>
+                                                    </span>
+                                                    Notification Preferences
+                                                </h2>
+                                            </div>
+                                            <div class="card__body">
+                                                <div
+                                                    style="display: flex; flex-direction: column; gap: var(--space-md);">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" id="emailNotif" class="form-checkbox">
+                                                        <label for="emailNotif" class="form-check-label">Email
+                                                            Notifications</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input type="checkbox" id="donationNotif" class="form-checkbox">
+                                                        <label for="donationNotif" class="form-check-label">New Donation
+                                                            Alerts</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input type="checkbox" id="reportNotif" class="form-checkbox">
+                                                        <label for="reportNotif" class="form-check-label">Weekly
+                                                            Reports</label>
+                                                    </div>
+                                                    <div class="form-check">
+                                                        <input type="checkbox" id="smsNotif" class="form-checkbox">
+                                                        <label for="smsNotif" class="form-check-label">SMS
+                                                            Notifications</label>
+                                                    </div>
+                                                </div>
+                                                <button class="btn btn--primary" style="margin-top: var(--space-lg);"
+                                                    onclick="saveNotifications()">Save
+                                                    Preferences</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/common.js"></script>
+</body>
+
+</html>

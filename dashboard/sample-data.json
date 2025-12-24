@@ -1,0 +1,181 @@
+{
+  "ngos": [
+    {
+      "id": 1,
+      "name": "Hope Foundation",
+      "description": "Providing education and healthcare to underprivileged children",
+      "email": "info@hopefoundation.org",
+      "location": "New York, USA",
+      "established": "2015-05-10",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Clean Water Initiative",
+      "description": "Building clean water systems in rural areas",
+      "email": "contact@cleanwater.org",
+      "location": "Ghana, Africa",
+      "established": "2018-03-15",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "name": "Green Earth Project",
+      "description": "Environmental conservation and reforestation efforts",
+      "email": "team@greenearth.org",
+      "location": "Costa Rica",
+      "established": "2020-01-20",
+      "status": "active"
+    }
+  ],
+  "donors": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@email.com",
+      "totalDonated": 5250,
+      "type": "individual",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane@email.com",
+      "totalDonated": 12500,
+      "type": "individual",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "name": "Tech Corp Foundation",
+      "email": "donations@techcorp.com",
+      "totalDonated": 150000,
+      "type": "corporate",
+      "status": "active"
+    }
+  ],
+  "donations": [
+    {
+      "id": 1,
+      "donorName": "John Doe",
+      "amount": 5250,
+      "campaign": "Children Education",
+      "date": "2025-11-25",
+      "status": "completed",
+      "transactionId": "TXN001"
+    },
+    {
+      "id": 2,
+      "donorName": "Tech Corp Foundation",
+      "amount": 50000,
+      "campaign": "Clean Water Supply",
+      "date": "2025-11-23",
+      "status": "completed",
+      "transactionId": "TXN002"
+    },
+    {
+      "id": 3,
+      "donorName": "Jane Smith",
+      "amount": 2500,
+      "campaign": "Poverty Development",
+      "date": "2025-11-20",
+      "status": "pending",
+      "transactionId": "TXN003"
+    },
+    {
+      "id": 4,
+      "donorName": "Global Charity Inc",
+      "amount": 100000,
+      "campaign": "Children Education",
+      "date": "2025-11-18",
+      "status": "completed",
+      "transactionId": "TXN004"
+    },
+    {
+      "id": 5,
+      "donorName": "Anonymous",
+      "amount": 1500,
+      "campaign": "Green Earth",
+      "date": "2025-11-15",
+      "status": "completed",
+      "transactionId": "TXN005"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": 1,
+      "name": "Children Education Fund",
+      "goal": 32000,
+      "raised": 18500,
+      "status": "active",
+      "icon": "🎓"
+    },
+    {
+      "id": 2,
+      "name": "Poverty Development",
+      "goal": 31500,
+      "raised": 14500,
+      "status": "active",
+      "icon": "💼"
+    },
+    {
+      "id": 3,
+      "name": "Clean Water Supply",
+      "goal": 50000,
+      "raised": 42500,
+      "status": "active",
+      "icon": "💧"
+    }
+  ],
+  "monthlyTrend": [
+    { "month": "January", "amount": 12500 },
+    { "month": "February", "amount": 15200 },
+    { "month": "March", "amount": 18700 },
+    { "month": "April", "amount": 22100 },
+    { "month": "May", "amount": 19800 },
+    { "month": "June", "amount": 25300 },
+    { "month": "July", "amount": 28900 },
+    { "month": "August", "amount": 24600 },
+    { "month": "September", "amount": 27400 },
+    { "month": "October", "amount": 32100 },
+    { "month": "November", "amount": 29800 },
+    { "month": "December", "amount": 31700 }
+  ],
+  "approvals": [
+    {
+      "id": 1,
+      "organizationName": "Hope Foundation",
+      "type": "ngo_registration",
+      "date": "2025-11-24",
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "organizationName": "Jane Smith",
+      "type": "donor_verification",
+      "date": "2025-11-22",
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "organizationName": "Health Mission",
+      "type": "campaign_approval",
+      "date": "2025-11-20",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "organizationName": "Education Plus",
+      "type": "ngo_registration",
+      "date": "2025-11-19",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "organizationName": "Corporate Donor XYZ",
+      "type": "donor_verification",
+      "date": "2025-11-18",
+      "status": "pending"
+    }
+  ]
+}
